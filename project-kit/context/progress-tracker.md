@@ -42,7 +42,7 @@ without approval.
 | 04 | Software development service redesign | MERGED | PR #9; merged to main `cbb14f1` | Done |
 | 05 | Mobile app development service redesign | MERGED | PR #10 (merge pre-authorized by owner 2026-10-27); build PASS, `git diff --check` PASS; approved bands preserved | Browser checks not run locally — Playwright unavailable (operator gate; verify-ui assertions for mobile prices satisfied by construction) |
 | 05 | Mobile app development service redesign | PLANNED | Depends 02,03 | — |
-| 06 | M-Pesa integration service redesign | PLANNED | Depends 02,03 | — |
+| 06 | M-Pesa integration service redesign | IMPLEMENTED | `/services/m-pesa-integration` exists with approved bands, sandbox/go-live flow copy, WhatsApp and contact CTAs; `npm run build` PASS on 2026-12-17 (81 modules); route/viewport assertions exist in `scripts/verify-ui.cjs` | Live Daraja capability/go-live operator check OPEN; Chromium browser run pending local binary download; merge to `main` = owner action |
 | 07 | Programming classes and learning paths | PLANNED | Depends 01,02 | Class format/fee gate OPEN |
 | 08 | Contact and inquiry experience | IMPLEMENTED — committed 1798756, pushed to origin; build PASS, diff --check PASS; owner authorized merge; awaiting merge action via GitHub | Depends 01,02 | Form/meeting config gate OPEN; merge to `main` = owner action |
 | 09 | Delivery process and collaboration page | PLANNED | Depends 01,02 | — |
@@ -53,7 +53,7 @@ without approval.
 | 14 | Search metadata, structured data and sharing | PLANNED | Depends 02,10,11,12 | Domain gate OPEN |
 | 15 | Performance budgets and media delivery | PLANNED | Depends 03,04,05,06,07,08,09,10,11,12,14,33 | — |
 | 16 | Reproducible checks and branch previews | IMPLEMENTED — branch `feature/infra/16-ci-and-preview`; `npm run build` PASS, `git diff --check` PASS; CI workflow + Vercel preview configured; intentionally failing check verified (exit 2 blocks promotion); reverted | Depends 01 | Browser checks require Playwright/Chromium (operator gate; not installed locally — CI runs `scripts/verify-ui.cjs` against preview server) |
-| 17 | Backend API foundation and contracts | PLANNED | Depends 02,16 | Local implementation/testing may proceed; production hosting/budget/operator decisions deferred to 30 |
+| 17 | Backend API foundation and contracts | IMPLEMENTED on `feature/backend/17-api-foundation` | Isolated Fastify 5/TypeScript backend; strict config, request IDs, redacted errors, `/api/v1/health`, dependency-aware `/api/v1/ready`, OpenAPI draft and 4 passing Node tests; `npm --prefix backend run check` PASS | Production hosting/routing deferred to 30; merge to `main` = owner action |
 | 18 | Relational data foundation and migrations | PLANNED | Dependency revision proposed: none; independent database package | Local/test migrations may proceed; production provider/backup decisions deferred to 30; retention settled before live data via 29 |
 | 19 | Durable inquiry capture and notifications | PLANNED | Depends 08,17,18 | Brevo sender/key/inbox gate OPEN |
 | 20 | Staff identity and authorization | PLANNED | Depends 17,18 | Identity gate OPEN |

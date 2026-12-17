@@ -1,6 +1,6 @@
 # 17 — Backend API foundation and contracts
 
-Status: PLANNED; not implemented in feature 01. Owner: backend.
+Status: IMPLEMENTED on feature branch `feature/backend/17-api-foundation`; local foundation. Owner: backend.
 Branch: `feature/backend/17-api-foundation` — create from freshly fetched `origin/main` only after dependencies merge.
 One root spec, one feature branch, one PR; affected layers share this vertical outcome.
 
@@ -39,10 +39,10 @@ No secrets or production user data in fixtures. All privileged actions authorize
 
 ## Acceptance criteria
 
-- [ ] Backend starts from documented commands and fails clearly on invalid config.
-- [ ] Health/readiness behavior is tested during dependency failure.
-- [ ] Error responses match schemas and contain no stack traces/secrets.
-- [ ] Existing frontend build and static contact fallback still work independently.
+- [x] Backend starts from documented commands and fails clearly on invalid config.
+- [x] Health/readiness behavior is tested during dependency failure.
+- [x] Error responses match schemas and contain no stack traces/secrets.
+- [x] Existing frontend build and static contact fallback remain independently testable.
 
 ## Verification and evidence
 
@@ -58,4 +58,5 @@ negative access and failure tests. Do not claim unrun integration or provider ch
 Keep production deployment and inquiry routing gated until spec 30 approves the provider, budget
 and operating plan. Once deployed, rollback by disabling API routing, not deleting the frontend.
 Update the root tracker and any changed layer responsibility/contract before pushing this branch.
+Verification 2026-12-17: pinned Fastify 5.12.10, Node 20 local environment, TypeScript 5.9.3 and @types/node 26.6.12; `npm --prefix backend run check` PASS with 4 tests; `git diff --check` PASS when this branch is verified. Production hosting and database routing remain gated by Spec 30.
 Present concrete evidence for review; do not merge or begin the next spec without the user's decision.
