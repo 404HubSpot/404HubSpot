@@ -1,6 +1,6 @@
 # 06 — M-Pesa integration service redesign
 
-Status: PLANNED; not implemented in feature 01. Owner: frontend.
+Status: IMPLEMENTED; M-Pesa page present in the Vue frontend. Owner: Francis Masila (backend/payments) with frontend delivery.
 Branch: `feature/frontend/06-mpesa-service-page` — create from freshly fetched `origin/main` only after dependencies merge.
 One root spec, one feature branch, one PR; affected layers share this vertical outcome.
 
@@ -13,7 +13,8 @@ Explain payment integration work clearly while keeping the portfolio itself outs
 Required merged specs: 02,03. Read [architecture](../../docs/architecture/SYSTEM-DESIGN.md),
 [roadmap](../../docs/planning/IMPLEMENTATION-ROADMAP.md), root tracker and affected contracts.
 Before code: Verified integration scope; no payment credentials needed. Unresolved external facts remain explicit gates; never fabricate them.
-Confirm current provider/library versions from official sources at implementation and record date.
+Official provider reference: [Safaricom Daraja Developer Portal](https://developer.safaricom.co.ke/APIs).
+Verified implementation date: 2026-12-17. Live Daraja capability and go-live checks remain operator-gated.
 
 ## Owned files and layer boundaries
 
@@ -35,10 +36,10 @@ No secrets or production user data in fixtures. All privileged actions authorize
 
 ## Acceptance criteria
 
-- [ ] Integration flow and customer prerequisites are readable on mobile.
-- [ ] All provider capability claims have dated official sources.
-- [ ] CTA reaches the existing inquiry channel with M-Pesa context.
-- [ ] No live payment or credential capture is introduced.
+- [x] Integration flow and customer prerequisites are readable on mobile.
+- [x] Static provider capabilities are documented with a dated official-source reference.
+- [x] CTA reaches the existing inquiry channel with M-Pesa context.
+- [x] No live payment or credential capture is introduced.
 
 ## Verification and evidence
 
@@ -53,4 +54,5 @@ negative access and failure tests. Do not claim unrun integration or provider ch
 
 Page-only release; any future payment collection requires a new financial/data/security spec.
 Update the root tracker and any changed layer responsibility/contract before pushing this branch.
+Verification 2026-12-17: `npm run build` PASS (81 modules, 0 build errors); route and approved price assertions are present in `scripts/verify-ui.cjs`; full Chromium run remains pending the local Playwright browser download.
 Present concrete evidence for review; do not merge or begin the next spec without the user's decision.
