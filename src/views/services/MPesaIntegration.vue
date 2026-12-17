@@ -70,7 +70,7 @@
       <section class="closing-section site-container" data-reveal>
         <div class="closing-card">
           <span class="eyebrow">READY WHEN YOU ARE</span>
-          <h2>Let's scope your mpesaintegration <span>this week.</span></h2>
+          <h2>Let's scope your M-Pesa integration <span>this week.</span></h2>
           <div>
             <a :href="whatsappUrl(`Hello 404HubSpot, I'd like a MPesaIntegration quote.`)" target="_blank" rel="noopener noreferrer" class="action action-dark">Chat on WhatsApp <UiIcon name="diagonal" /></a>
             <router-link to="/our-process" class="text-action">See our process <UiIcon name="arrow" /></router-link>
